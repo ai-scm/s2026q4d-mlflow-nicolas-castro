@@ -1,0 +1,11 @@
+cat > .dockerignore << 'EOF'
+.venv/
+.git/
+notebooks/
+data/
+mlruns/
+mlflow-artifact-root/
+mlflow.db
+clf-model/
+__pycache__/
+EOF
