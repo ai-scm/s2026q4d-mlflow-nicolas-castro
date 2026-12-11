@@ -1,0 +1,13 @@
+# Entorno local
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Artefactos de MLflow y modelos generados
+mlruns/
+mlflow-artifact-root/
+mlflow.db
+clf-model/
+
+# Datos generados
+data/*.csv
