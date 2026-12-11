@@ -1,0 +1,36 @@
+services:
+  # 1. Servidor MLflow: tracking + registry (siempre encendido)
+  mlflow-server:
+    build: .
+    command: ./scripts/runServer.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mlflow:/mlflow
+    healthcheck:   # "¿ya está listo para recibir peticiones?"
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 2. Entrenamiento: registra una versión nueva con alias @Staging y termina
+  train:
+    build: .
+    command: python src/clf-train-registry.py clf-model http://mlflow-server:8000 --outputTestData /app/data/test.csv
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      mlflow-server:
+        condition: service_healthy
+
+  # 3. Serving: sirve la versión que tenga el alias @Staging
+  serve:
+    build: .
+    command: ./scripts/serveModel.sh models:/clf-model@Staging
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow-server:8000
+    ports:
+      - "1234:1234"
+    depends_on:
+      train:
+        condition: service_completed_successfully
