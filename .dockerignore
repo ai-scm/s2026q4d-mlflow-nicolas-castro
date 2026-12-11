@@ -8,4 +8,4 @@ mlflow-artifact-root/
 mlflow.db
 clf-model/
 __pycache__/
-EOF
+EOFmodels/

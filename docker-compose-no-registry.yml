@@ -1,0 +1,20 @@
+services:
+  # 1. Entrenamiento: corre una vez y termina
+  train:
+    build: .
+    command: python src/clf-train.py /app/models/clf-model --outputTestData /app/data/test.csv
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+
+  # 2. Serving: arranca SOLO cuando train terminó bien
+  serve:
+    build: .
+    command: ./scripts/serveModel.sh /app/models/clf-model
+    volumes:
+      - ./models:/app/models
+    ports:
+      - "1234:1234"
+    depends_on:
+      train:
+        condition: service_completed_successfully

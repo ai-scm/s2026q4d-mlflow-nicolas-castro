@@ -10,4 +10,4 @@ mlflow.db
 clf-model/
 
 # Datos generados
-data/*.csv
+data/*.csvmodels/
