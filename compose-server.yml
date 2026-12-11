@@ -1,0 +1,8 @@
+services:
+  mlflow-server:
+    build: .                      # misma imagen (Dockerfile)
+    command: ./scripts/runServer.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mlflow:/mlflow          # la base y los artefactos quedan en tu máquina

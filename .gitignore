@@ -11,3 +11,4 @@ clf-model/
 
 # Datos generados
 data/*.csvmodels/
+mlflow/
